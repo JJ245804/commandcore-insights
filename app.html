@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommandCore Insights V1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>CommandCore Insights</h1>
+      <p>Revenue-loss detection dashboard for specialist recruitment agencies.</p>
+    </div>
+    <div class="top-actions">
+      <button id="exportBtn" class="secondary">Export Backup</button>
+      <label class="import-label">
+        Import Backup
+        <input id="importFile" type="file" accept="application/json" />
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+      <button class="nav-btn" data-section="profile">Business Profile</button>
+      <button class="nav-btn" data-section="prospects">Prospects</button>
+      <button class="nav-btn" data-section="insights">Insights</button>
+      <button class="nav-btn" data-section="report">Weekly Report</button>
+      <button class="nav-btn" data-section="ai">ChatGPT Prompt</button>
+    </aside>
+
+    <section class="content">
+      <section id="dashboard" class="page active">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card"><span>Total Prospects</span><strong id="totalProspects">0</strong></div>
+          <div class="card danger"><span>Overdue Follow-Ups</span><strong id="overdueCount">0</strong></div>
+          <div class="card warning"><span>Cold Opportunities</span><strong id="coldCount">0</strong></div>
+          <div class="card"><span>Pipeline Value</span><strong id="pipelineValue">£0</strong></div>
+          <div class="card danger"><span>Revenue at Risk</span><strong id="revenueAtRisk">£0</strong></div>
+          <div class="card"><span>Won Value</span><strong id="wonValue">£0</strong></div>
+        </div>
+
+        <div class="panel">
+          <h3>Top Priority Actions</h3>
+          <ol id="priorityActions" class="action-list"></ol>
+        </div>
+      </section>
+
+      <section id="profile" class="page">
+        <h2>Business Profile</h2>
+        <form id="profileForm" class="form-grid">
+          <label>Agency Name
+            <input id="agencyName" type="text" placeholder="Apex Finance Recruitment" />
+          </label>
+          <label>Niche
+            <input id="agencyNiche" type="text" placeholder="Commercial finance recruitment" />
+          </label>
+          <label>Target Client Type
+            <input id="targetClient" type="text" placeholder="Finance directors / growing finance firms" />
+          </label>
+          <label>Average Placement Fee (£)
+            <input id="averageFee" type="number" min="0" placeholder="8000" />
+          </label>
+          <label>Monthly Revenue Target (£)
+            <input id="monthlyTarget" type="number" min="0" placeholder="30000" />
+          </label>
+          <label>Main Business Problem
+            <textarea id="mainProblem" placeholder="Missed follow-ups and unclear client pipeline"></textarea>
+          </label>
+          <button type="submit">Save Business Profile</button>
+        </form>
+      </section>
+
+      <section id="prospects" class="page">
+        <h2>Prospects</h2>
+
+        <form id="prospectForm" class="form-grid">
+          <input type="hidden" id="editingId" />
+          <label>Company Name
+            <input id="companyName" type="text" required placeholder="Northbridge Finance Ltd" />
+          </label>
+          <label>Industry
+            <input id="industry" type="text" placeholder="Commercial finance" />
+          </label>
+          <label>Contact Person
+            <input id="contactPerson" type="text" placeholder="Managing Director" />
+          </label>
+          <label>Estimated Deal Value (£)
+            <input id="estimatedValue" type="number" min="0" placeholder="8000" />
+          </label>
+          <label>Status
+            <select id="status">
+              <option>Not contacted</option>
+              <option>Contacted</option>
+              <option>Replied</option>
+              <option>Call booked</option>
+              <option>Proposal sent</option>
+              <option>Won</option>
+              <option>Lost</option>
+              <option>Follow up later</option>
+            </select>
+          </label>
+          <label>Last Contacted
+            <input id="lastContacted" type="date" />
+          </label>
+          <label>Next Follow-Up
+            <input id="nextFollowUp" type="date" />
+          </label>
+          <label class="wide">Notes
+            <textarea id="notes" placeholder="Expanding finance team; likely hiring in next 3 months"></textarea>
+          </label>
+          <button type="submit" id="saveProspectBtn">Add Prospect</button>
+          <button type="button" id="clearFormBtn" class="secondary">Clear Form</button>
+        </form>
+
+        <div class="panel table-panel">
+          <h3>Pipeline Table</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Value</th>
+                <th>Last Contact</th>
+                <th>Next Follow-Up</th>
+                <th>Flags</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="prospectTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="insights" class="page">
+        <h2>Revenue Leak Insights</h2>
+        <div id="insightsList" class="insights-list"></div>
+      </section>
+
+      <section id="report" class="page">
+        <h2>Weekly Action Report</h2>
+        <button id="generateReportBtn">Generate Weekly Report</button>
+        <textarea id="weeklyReport" class="big-output" readonly></textarea>
+      </section>
+
+      <section id="ai" class="page">
+        <h2>ChatGPT Prompt Generator</h2>
+        <p class="hint">This creates a prompt for ChatGPT. Copy it into ChatGPT to get the analysis.</p>
+        <button id="generatePromptBtn">Generate ChatGPT Analysis Prompt</button>
+        <textarea id="aiPrompt" class="big-output" readonly></textarea>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>V1 Prototype · Local browser storage · No backend · ChatGPT prompt only</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
